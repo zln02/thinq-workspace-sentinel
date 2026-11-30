@@ -1,4 +1,4 @@
-# ThinQ Workspace Sentinel · Space Sentinel
+# IoT 가전 제어 시제품 — ThinQ Workspace Sentinel
 
 > **요양병원 집단감염 위험을 미리 알아채고, 공기청정기 같은 가전을 자동으로 켜는 IoT 시제품.**
 > 외부 역학 신호(하수 RNA·검색추이·약국판매) + 실내 IoT 센서를 융합해 감염 위험을 5단계로 산정하고, LG ThinQ 가전을 위험도에 맞춰 자동 제어하는 IoT 감염 사전대응 시스템.
