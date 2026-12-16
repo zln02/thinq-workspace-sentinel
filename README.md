@@ -1,7 +1,7 @@
 # IoT 가전 제어 시제품 — ThinQ Workspace Sentinel
 
-> **요양병원 집단감염 위험을 미리 알아채고, 공기청정기 같은 가전을 자동으로 켜는 IoT 시제품.**
-> 외부 역학 신호(하수 RNA·검색추이·약국판매) + 실내 IoT 센서를 융합해 감염 위험을 5단계로 산정하고, LG ThinQ 가전을 위험도에 맞춰 자동 제어하는 IoT 감염 사전대응 시스템.
+> **요양병원에서 언제 공기청정기를 가동할지 판단하는 IoT 시제품입니다.**
+> 지역 감염병 유행 신호와 병실 센서 값을 함께 봅니다. 최종 시연에서는 코웨이 공기청정기 한 종류가 자동으로 작동하고 원래 상태로 돌아가는 과정을 확인했습니다.
 
 <p>
   <img alt="Award" src="https://img.shields.io/badge/🏆_LG전자_DX_SCHOOL_5기-DX_장려상-A50034">
@@ -18,7 +18,7 @@
 > LG전자가 주관하는 K-디지털 트레이닝 부트캠프(고용노동부·한국표준협회 지원 / 약 6개월·1,000시간)의 최종 과제로, **LG전자 현직자가 출제한 실제 과제**를 3단계(BX→CX→DX)로 수행했습니다. 수료증은 LG전자가 발행하며, 우수팀에 상장이 수여됩니다.
 
 <!-- TL;DR (English) -->
-**TL;DR** — *Space Sentinel* is an infection early-warning + smart-appliance auto-response system for nursing hospitals, where immune-vulnerable elderly patients are densely housed. It fuses **external epidemiological signals** (wastewater RNA, search trends, OTC pharmacy sales) with **in-room IoT sensing** (CO₂, temp/humidity, PM, YOLO occupancy) through a physics-based **Wells-Riley infection-probability engine**, then drives smart appliances (a **Coway air purifier** ran live in the final demo; LG ThinQ / SmartThings were integrated at the API level) — but only via a **2-stage state machine** that requires *both* an external alert *and* a measured indoor CO₂ surge, to minimize false triggers. It won the **Encouragement Prize** at LG Electronics DX SCHOOL (5th cohort). Stack: FastAPI · Next.js 14 · TimescaleDB · Raspberry Pi bridge, with 74 backend tests + CI.
+**TL;DR** — *Space Sentinel* is a five-person team prototype for nursing hospitals. It combines regional signals (wastewater RNA, search trends and pharmacy sales) with room sensors (CO₂, temperature, humidity, particulate matter and occupancy) to estimate risk across five levels using the Wells–Riley model. A two-stage controller waits for a measured CO₂ rise before activating an appliance. The team demonstrated activation and recovery on **one Coway air purifier model**. LG ThinQ and SmartThings integration was limited to API code. The project won the **Encouragement Prize** at LG Electronics DX SCHOOL (5th cohort). The team used FastAPI, Next.js 14, TimescaleDB and a Raspberry Pi bridge, with 74 backend tests and CI.
 
 ---
 
@@ -26,17 +26,18 @@
 
 | | |
 |:--|:--|
-| **문제** | 요양병원은 감염에 약한 어르신이 모여 있는데, 지금은 **증상이 나온 뒤에야** 대응합니다. |
-| **만든 것** | 바깥 감염 신호(하수·검색·약국 판매)와 병실 센서(이산화탄소·미세먼지·인원 수)를 함께 보고, 위험할 때 공기청정기 같은 가전을 자동으로 켜는 시스템 |
-| **핵심 설계** | 바깥 경보만으로는 **대기 상태**까지만 가고, 병실 공기가 **실제로 나빠질 때만** 가전을 켭니다. 카메라는 영상을 저장하지 않고 **사람 수만** 셉니다. |
-| **결과** | LG전자 DX School 5기 최종 프로젝트 **장려상** · 5인 팀 (박진영 팀장) · 6주 · 백엔드 테스트 74개 |
-| **한계** | 최종 시연에서 실제로 움직인 가전은 공기청정기 1종이고, LG ThinQ·SmartThings는 연동 코드까지 완료했습니다. |
+| **문제** | 지역에 감염병이 유행한다는 경보만으로는 어느 병실에서 언제 가전을 켜야 할지 알기 어렵습니다. |
+| **설계** | 외부 경보가 오면 일단 대기하고, 병실의 이산화탄소 농도가 기준 이상으로 오르면 가전을 켭니다. 카메라는 영상을 저장하지 않고 사람 수만 셉니다. |
+| **박진영 담당** | 5인 팀의 팀장으로서 문제 정의, 기술 설계, 발표를 맡았습니다. |
+| **제어 구현** | 백엔드 팀원이 대기와 작동을 구분하는 **두 단계 제어 코드**를 구현했습니다. |
+| **시연 범위** | **코웨이 공기청정기 한 종류**의 자동 작동과 원래 상태로의 복귀를 시연했습니다. LG ThinQ와 SmartThings는 연동 코드까지 작성했습니다. |
+| **팀 성과** | LG전자 DX SCHOOL 5기 최종 프로젝트 **DX 장려상** · 6주 · 백엔드 테스트 74개 |
 
 ---
 
-## 이 프로젝트가 특별한 이유
+## 팀이 만든 시제품과 설계 자료
 
-단순 기술 PoC가 아니라 **브랜드 경험(BX) → 고객 경험(CX) → 디지털 전환/기술구현(DX) → 실배포**까지 제품화 전 과정을 직접 수행했습니다.
+팀은 병동에서 가전이 불필요하게 작동하는 상황을 줄이기 위해 지역 경보와 병실 측정값을 구분했습니다. 아래는 브랜드 기획과 사용자 조사부터 시제품 구현·배포까지 각 단계에서 팀이 만든 자료입니다.
 
 | 단계 | 핵심 산출물 | 포트폴리오 문서 |
 |---|---|---|
@@ -48,11 +49,11 @@
 
 ## 한눈에 보기
 
-요양병원은 65세 이상 면역취약 환자가 밀집해 RSV·인플루엔자·노로바이러스 **집단감염에 취약**하지만, 현재는 *증상 발생 후 신고*하는 사후 대응이 전부입니다. Sentinel은 두 개의 흐름을 결합해 이 공백을 메웁니다.
+지역 경보와 병실 센서 값은 서로 다른 역할을 합니다.
 
-1. **피드포워드(선제)** — 질병청 하수 RNA(KOWAS)·네이버 검색추이(DataLab)·약국 OTC 판매 신호를 종합해 지역 유행을 **수 주 전** 감지하고 경보를 **armed** 상태로 올림.
-2. **피드백(현장)** — 병실 CO₂·온습도·미세먼지·재실인원(YOLO 카메라)을 실시간 측정, Wells-Riley 감염확률(PoI)로 5단계 위험도를 산정.
-3. **자동 대응** — 외부경보 + 실제 CO₂ 서지가 함께 확인될 때만 공기청정·환기·제습·살균 가전을 **2단계 상태기계**로 작동 → 오작동 최소화.
+1. **지역 경보** — 질병관리청 하수 RNA(KOWAS), 네이버 검색 추이(DataLab), 약국 일반의약품 판매 신호를 읽어 제어기가 대기(armed) 상태로 전환할 때 사용합니다.
+2. **병실 측정** — 이산화탄소 농도, 온습도, 미세먼지, 실내 인원 수를 측정하고 Wells-Riley 모델로 위험도를 5단계로 나눕니다.
+3. **기기 작동과 복귀** — 대기 상태에서 이산화탄소 농도가 기준 이상으로 오르면 공기청정기를 작동시키고, 수치가 회복되면 작동을 멈춥니다.
 
 | 관제 대시보드 | 시연 화면 |
 |---|---|
@@ -71,16 +72,16 @@
 | **보호자(가족)** | 병원 내부 감염 상황을 알 길이 없어 불안 |
 | **요양보호사** | 야간 근무 중 "지금 뭘 해야 하는지" 판단 기준 부재 |
 
-핵심 격차: **유행이 병원에 도달하기 2~3주 전의 신호**가 활용되지 않고, 환경 대응이 **수동**입니다.
+팀이 다룬 문제는 **지역 유행 신호를 병실별 환경 관리에 어떻게 활용할지**였습니다.
 → 시장 검증: 네이버 78,087건 크롤 → **75,633건 LDA 토픽모델링**, 감염·안전 토픽 84% 일치 ([CX 문서](docs/portfolio/02_CX_고객경험.md) 참조)
 
 ---
 
 ## 솔루션 · 핵심 기능
 
-1. **감염병 조기경보** — 외부 3종 신호(하수 RNA·검색추이·OTC)를 신뢰도 가중 정규화하여 지역 유행을 선제 감지
+1. **감염병 조기경보** — 하수 RNA, 검색 추이, 일반의약품 판매로 구성된 외부 신호를 읽어 병실 센서 값과 함께 사용
 2. **실시간 병동 관제** — 5단계 위험도(MONITOR→CAUTION→ALERT→HIGH_RISK→CRITICAL) 히트맵, 공기질·온습도·재실 인원
-3. **ThinQ 가전 자동 제어** — 8종 가전(공기청정기·에어컨·환기·가습·제습·보일러·로봇청소기·스타일러)을 병원체·위험도에 맞춰 제어. **실연동 실증은 Coway 공기청정기(IoCare, TURBO 확인) 1종**이며 Samsung SmartThings 에어컨은 API 연동 완료, 나머지는 동일 ThinQ 인터페이스로 확장하는 **설계 범위**입니다.
+3. **가전 자동 제어** — 공기청정기·에어컨·환기·가습·제습·보일러·로봇청소기·스타일러 등 8종을 설계에 포함했습니다. **실제 기기로 확인한 대상은 코웨이 공기청정기(IoCare) 1종**입니다. 삼성 에어컨은 SmartThings API 연동 코드까지 작성했습니다.
 4. **스마트 방역 프로토콜** — 8종 병원체별 Wells-Riley 파라미터(quanta·목표 온습도·ACH) 기반 대응 플랜
 5. **보호자 안심 앱(PWA)** — 실시간 안전 점수·알림으로 가족 안심
 6. **규제 증빙 자동화** — 9개 국내 법령 매핑 + 적정성평가/감염예방관리료 증빙 자동 로깅
@@ -114,9 +115,9 @@ flowchart LR
         FSM --> SSE
     end
 
-    subgraph ACT["🏠 가전 제어 · 실연동"]
-        COWAY["Coway IoCare"]
-        ST["Samsung SmartThings"]
+    subgraph ACT["🏠 가전 제어"]
+        COWAY["Coway IoCare · 실기기 시연"]
+        ST["Samsung SmartThings · API 연동 코드"]
     end
 
     subgraph UI["🖥️ 프론트 · 관측"]
@@ -146,7 +147,7 @@ flowchart LR
     class DASH,PWA,GRAF ui;
 ```
 
-> 외부 역학 신호는 위험도를 **선제(armed)** 로만 끌어올리고, **실제 CO₂ 서지가 확인될 때(active)** 만 가전을 작동시킵니다 → 오작동 최소화.
+> 외부 경보만 들어오면 제어기는 대기(armed)합니다. 대기 중 병실 이산화탄소 농도가 설정한 기준 이상으로 오르면 작동(active) 단계로 넘어갑니다.
 
 <p align="center"><img src="docs/architecture/system_architecture.png" width="720" alt="시스템 아키텍처"></p>
 
@@ -187,7 +188,7 @@ flowchart LR
 
 ### 3. 실제 하드웨어 통합 (mock 아님)
 **Coway IoCare 실기기 제어**(시연에서 TURBO 자동 가동 확인)와 Samsung SmartThings 에어컨 REST API 연동, Arduino MH-Z19C NDIR(체크섬 검증)·DHT11, USB 핫플러그 안전 재연결, YOLO 재실 카운팅(프레임 미저장·정수 카운트만 전송 — 프라이버시 우선).
-> 정직 고지: 최종 시연에서 **물리적으로 실동작한 가전은 Coway 1종**입니다. 핵심 증명은 "외부경보 → 실내 실측 → 실제 기기 작동 → 자동 회복"의 **전 파이프라인이 진짜로 돈다는 것**이며, 나머지 가전은 동일 인터페이스로 연동만 추가하면 됩니다.
+> **시연 범위** — 코웨이 공기청정기 한 종류에서 외부 경보 수신, 병실 센서 값 확인, 기기 작동과 자동 복귀를 시연했습니다. 다른 가전의 실제 작동은 검증하지 않았습니다.
 
 ### 4. 시계열 데이터 설계
 TimescaleDB 하이퍼테이블 + BRIN 인덱스 + 압축/보존 정책, 멀티테넌트 UUID, soft-delete, JSONB 확장 메타데이터.
@@ -258,7 +259,9 @@ python -m pytest tests/ -v        # 백엔드 단위/통합 테스트 — 74 pas
 
 ---
 
-## 시연 시나리오 (검증 완료)
+## 시뮬레이션 시나리오
+
+아래 초기·최종 감염 확률(PoI)은 시나리오별로 모델이 계산한 값입니다. 실제 병동의 감염률 변화는 측정하지 않았습니다.
 
 | 시나리오 | 계절 | 병원체 | 초기 PoI | 최종 PoI | 적용 액션 |
 |---|---|---|---|---|---|
@@ -272,15 +275,15 @@ python -m pytest tests/ -v        # 백엔드 단위/통합 테스트 — 74 pas
 
 ## UIS 연계 (외부 역학 신호)
 
-Sentinel의 피드포워드 계층은 자매 프로젝트 **urban-immune-system(UIS)** 이 구축한 외부 역학신호 DB를 **read-only 로 소비**하는 *last-mile 센서 융합 계층*입니다. 역할 분담이 명확합니다.
+Sentinel은 별도 프로젝트 **urban-immune-system(UIS)** 의 데이터베이스에서 지역 경보 신호를 읽습니다. 이 신호와 병실 센서 값을 함께 사용해 가전을 작동할 시점을 정합니다.
 
-| 담당 | UIS (외부 예측) | **Sentinel (본 레포)** |
+| 구분 | UIS (지역 경보) | **Sentinel (병실 제어)** |
 |---|---|---|
 | 데이터 | KOWAS 하수 RNA · DataLab 검색 · OTC 판매 | 병실 CO₂·온습도·PM·YOLO 재실 **실측** |
 | 출력 | 지역 유행 조기경보 신호 | Wells-Riley PoI 5단계 위험도 + **실제 가전 제어** |
-| 성격 | 지역 단위 예측 모델 | 병원·병실 단위 **현장 대응 실행** |
+| 처리 방식 | 규칙에 따라 지역 경보 점수 산출 | 병실 센서 값에 따라 기기 작동과 복귀 제어 |
 
-> 선행성 검정 결과, 외부 신호 중 **약국 OTC가 6~7주 단방향 선행**함을 실데이터로 확인했습니다. 다만 지역 예측모델의 정량 성능(F1 등)은 **UIS 영역의 설계 수치**이며, Sentinel은 그 신호를 받아 *실내 검증 + 자동 대응*을 담당합니다.
+> UIS에서는 규칙으로 계산한 경보 점수를 대체 기준과 비교했습니다. 그 결과는 Sentinel의 예측 성능을 나타내지 않습니다. UIS에서 비교용으로 시험한 XGBoost 모델도 Sentinel에는 연결하지 않았습니다.
 
 ---
 
@@ -289,8 +292,7 @@ Sentinel의 피드포워드 계층은 자매 프로젝트 **urban-immune-system(
 - [x] **보안 1차 하드닝** — admin 기본비번 제거(fail-closed), 제어 엔드포인트 인증 강제, 데모 탈출구(`SENTINEL_DEMO`)
 - [x] **테스트 확충** — 프론트 Jest/RTL 15개 추가(CI 반영) · 백엔드 74개 (e2e·커버리지 확대는 후속)
 - [x] **배포 자동화** — `deploy.yml` AWS EC2 SSH 배포 워크플로(workflow_dispatch) 구현
-- [ ] **ML 포캐스터 통합** — XGBoost 14일 예측을 백엔드에 연결
-  > ⚠️ **정직 고지**: XGBoost 14일 예측 **F1 0.907**은 별도 캡스톤 레포(`urban-immune-system`)의 **설계/자체평가(walk-forward) 수치이며, 현재 Sentinel 백엔드에 통합되어 있지 않습니다.** 배포된 임상 예측 성능이 아니라 Phase 2 목표치입니다.
+- [ ] **지역 경보 예측 모델 연동 검토** — 향후 모델을 연결할 경우 실제 관측 자료를 기준으로 예측 성능을 별도 평가
 - [ ] **파일럿 MOU** — 요양병원 1곳 무상 파일럿으로 실데이터·ICN 검증 확보
 
 ---
@@ -301,8 +303,8 @@ Sentinel의 피드포워드 계층은 자매 프로젝트 **urban-immune-system(
 
 | 역할 | 담당 |
 |---|---|
-| PM / Tech Lead (ML·파이프라인·아키텍처) | 박진영 [@zln02](https://github.com/zln02) |
-| Backend (FastAPI·SSE·스마트 프로토콜) | 박진 [@Parkjin0821](https://github.com/Parkjin0821) |
+| 팀장 (문제 정의·기술 설계·발표) | 박진영 [@zln02](https://github.com/zln02) |
+| Backend (FastAPI·SSE·스마트 프로토콜·두 단계 가전 제어 구현) | 박진 [@Parkjin0821](https://github.com/Parkjin0821) |
 | Frontend (Next.js PWA·대시보드) | 윤재영 |
 | DevOps / QA (인프라·CI·마이그레이션) | 정욱현 |
 | Strategy / Design (CX·BX·발표) | 조근범 |
