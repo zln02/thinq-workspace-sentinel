@@ -1,7 +1,7 @@
 # IoT 가전 제어 시제품 — ThinQ Workspace Sentinel
 
-> **요양병원에서 언제 공기청정기를 가동할지 판단하는 IoT 시제품입니다.**
-> 지역 감염병 유행 신호와 병실 센서 값을 함께 봅니다. 최종 시연에서는 코웨이 공기청정기 한 종류가 자동으로 작동하고 원래 상태로 돌아가는 과정을 확인했습니다.
+요양병원에 지역 유행 경보가 들어왔을 때, **어느 병실에서 언제 가전을 켜야 할까요?** 팀은 경보가 오면 일단 대기하고, 병실의 이산화탄소 농도가 기준 이상으로 오를 때만 기기를 작동시키는 시제품을 만들었습니다.
+
 
 <p>
   <img alt="Award" src="https://img.shields.io/badge/🏆_LG전자_DX_SCHOOL_5기-DX_장려상-A50034">
@@ -14,30 +14,30 @@
   <img alt="License" src="https://img.shields.io/badge/License-MIT-green">
 </p>
 
-> 🏆 **LG전자 DX SCHOOL 5기 최종 통합 프로젝트 — DX 장려상 수상.**
-> LG전자가 주관하는 K-디지털 트레이닝 부트캠프(고용노동부·한국표준협회 지원 / 약 6개월·1,000시간)의 최종 과제로, **LG전자 현직자가 출제한 실제 과제**를 3단계(BX→CX→DX)로 수행했습니다. 수료증은 LG전자가 발행하며, 우수팀에 상장이 수여됩니다.
+**5인 팀 · LG전자 DX SCHOOL 5기 DX 장려상**　팀장은 문제 정의와 기술 설계, 발표를 맡았습니다. 두 단계로 가전을 제어하는 코드는 백엔드 팀원이 구현했습니다.
 
-<!-- TL;DR (English) -->
-**TL;DR** — *Space Sentinel* is a five-person team prototype for nursing hospitals. It combines regional signals (wastewater RNA, search trends and pharmacy sales) with room sensors (CO₂, temperature, humidity, particulate matter and occupancy) to estimate risk across five levels using the Wells–Riley model. A two-stage controller waits for a measured CO₂ rise before activating an appliance. The team demonstrated activation and recovery on **one Coway air purifier model**. LG ThinQ and SmartThings integration was limited to API code. The project won the **Encouragement Prize** at LG Electronics DX SCHOOL (5th cohort). The team used FastAPI, Next.js 14, TimescaleDB and a Raspberry Pi bridge, with 74 backend tests and CI.
+[관제 화면](#한눈에-보기) · [센서와 제어 코드](backend/api/sensor.py) · [로컬 실행](#빠른-시작) · [시뮬레이션 결과](#시뮬레이션-시나리오)
+
+> 실제 시연에서는 코웨이 공기청정기 한 종류가 자동으로 작동하고 원래 상태로 돌아가는 것을 확인했습니다. 대회용 서버는 종료했습니다. 아래 감염 확률은 시뮬레이션 값이며 병동에서 관찰한 효과는 측정하지 않았습니다.
 
 ---
 
 ## 👀 쉽게 말하면
 
-| | |
+| 확인할 내용 | 범위 |
 |:--|:--|
-| **문제** | 지역에 감염병이 유행한다는 경보만으로는 어느 병실에서 언제 가전을 켜야 할지 알기 어렵습니다. |
-| **설계** | 외부 경보가 오면 일단 대기하고, 병실의 이산화탄소 농도가 기준 이상으로 오르면 가전을 켭니다. 카메라는 영상을 저장하지 않고 사람 수만 셉니다. |
-| **박진영 담당** | 5인 팀의 팀장으로서 문제 정의, 기술 설계, 발표를 맡았습니다. |
-| **제어 구현** | 백엔드 팀원이 대기와 작동을 구분하는 **두 단계 제어 코드**를 구현했습니다. |
-| **시연 범위** | **코웨이 공기청정기 한 종류**의 자동 작동과 원래 상태로의 복귀를 시연했습니다. LG ThinQ와 SmartThings는 연동 코드까지 작성했습니다. |
-| **팀 성과** | LG전자 DX SCHOOL 5기 최종 프로젝트 **DX 장려상** · 6주 · 백엔드 테스트 74개 |
+| **대기** | 지역 경보가 오거나 병실 센서의 위험 단계가 높아지면 당시 이산화탄소 농도를 기준값으로 기록합니다. |
+| **작동** | 농도가 기준값보다 충분히 높아진 상태가 이어질 때 기기를 켭니다. |
+| **복귀** | 농도가 회복되면 작동을 멈추고 잠시 재작동을 막습니다. |
+| **실내 인원 수** | 카메라로 사람 수를 집계하고 영상은 저장하지 않습니다. |
+| **가전 연동 범위** | 코웨이 공기청정기는 실기기로 시연했습니다. LG ThinQ와 SmartThings는 API 연동 코드까지 작성했습니다. |
+| **개발 범위** | 6주간 시제품을 만들었고 백엔드 테스트 74개를 기록했습니다. |
 
 ---
 
 ## 팀이 만든 시제품과 설계 자료
 
-팀은 병동에서 가전이 불필요하게 작동하는 상황을 줄이기 위해 지역 경보와 병실 측정값을 구분했습니다. 아래는 브랜드 기획과 사용자 조사부터 시제품 구현·배포까지 각 단계에서 팀이 만든 자료입니다.
+LG전자가 주관한 K-디지털 트레이닝 과정에서 현직자가 제시한 과제를 브랜드 경험(BX), 고객 경험(CX), 기술 구현(DX) 세 단계로 진행했습니다. 아래 자료는 팀의 공동 산출물입니다.
 
 | 단계 | 핵심 산출물 | 포트폴리오 문서 |
 |---|---|---|
@@ -59,21 +59,21 @@
 |---|---|
 | <img src="docs/설계서/img/screen_admin.png" width="420"> | <img src="docs/설계서/img/screen_demo.png" width="420"> |
 
-> **라이브 데모**: 최종 배포는 AWS EC2(서울, systemd + nginx)였으며 대회 종료 후 비활성화(아카이브)되었습니다. 데모 영상·시연 대본·발표덱은 `docs/발표/` 및 `ad-video/`에 있으며, 재기동은 요청 시 가능합니다.
+> **시연 자료**　서울 리전의 AWS EC2에 systemd와 nginx로 배포했습니다. 현재는 시연 당시의 영상·대본·발표 자료를 `docs/발표/`와 `ad-video/`에서 볼 수 있습니다.
 
 ---
 
 ## 문제 (CX)
 
-| 페르소나 | 페인 포인트 |
+| 사용자 유형 | 기획 과정에서 가정한 어려움 |
 |---|---|
 | **감염관리간호사(ICN)** | 야간 1인 근무, 병동 전체를 눈으로 감시 — 초기 확산을 놓침 |
 | **병원장/시설장** | 집단감염 발생 시 영업손실 + 적정성평가 등급 하락 + 행정처분 |
 | **보호자(가족)** | 병원 내부 감염 상황을 알 길이 없어 불안 |
 | **요양보호사** | 야간 근무 중 "지금 뭘 해야 하는지" 판단 기준 부재 |
 
-팀이 다룬 문제는 **지역 유행 신호를 병실별 환경 관리에 어떻게 활용할지**였습니다.
-→ 시장 검증: 네이버 78,087건 크롤 → **75,633건 LDA 토픽모델링**, 감염·안전 토픽 84% 일치 ([CX 문서](docs/portfolio/02_CX_고객경험.md) 참조)
+팀은 병실마다 측정값이 다를 때 관리자가 무엇을 먼저 점검해야 하는지에 초점을 맞췄습니다.
+네이버에서 수집한 글 78,087건 중 75,633건을 주제별로 분석했습니다. 감염·안전 주제의 일치율은 [CX 문서](docs/portfolio/02_CX_고객경험.md)에 정리했습니다.
 
 ---
 
@@ -83,8 +83,8 @@
 2. **실시간 병동 관제** — 5단계 위험도(MONITOR→CAUTION→ALERT→HIGH_RISK→CRITICAL) 히트맵, 공기질·온습도·재실 인원
 3. **가전 자동 제어** — 공기청정기·에어컨·환기·가습·제습·보일러·로봇청소기·스타일러 등 8종을 설계에 포함했습니다. **실제 기기로 확인한 대상은 코웨이 공기청정기(IoCare) 1종**입니다. 삼성 에어컨은 SmartThings API 연동 코드까지 작성했습니다.
 4. **스마트 방역 프로토콜** — 8종 병원체별 Wells-Riley 파라미터(quanta·목표 온습도·ACH) 기반 대응 플랜
-5. **보호자 안심 앱(PWA)** — 실시간 안전 점수·알림으로 가족 안심
-6. **규제 증빙 자동화** — 9개 국내 법령 매핑 + 적정성평가/감염예방관리료 증빙 자동 로깅
+5. **보호자용 앱(PWA)** — 위험 점수와 알림을 표시하는 화면
+6. **증빙 자료 기록** — 국내 법령 9개와 관련된 항목을 정리하고 적정성 평가·감염예방관리료 검토용 기록을 생성
 
 ---
 
@@ -199,19 +199,19 @@ TimescaleDB 하이퍼테이블 + BRIN 인덱스 + 압축/보존 정책, 멀티�
 
 | 항목 | 내용 |
 |---|---|
-| **시장 검증** | 네이버 78,087건 직접 크롤 → **75,633건 LDA 토픽모델링**, 감염·안전 토픽 84% 일치 |
-| **임상 근거** | 핵심 주장 14개 피어리뷰 대조 팩트체크 — **검증 9 / 정정 5 / 허위 0** (과장 방지) |
-| **비즈니스 ROI** | 감염예방관리료 등급제(2024 개정) 연계 — 200병상 기준 연 5~8억 매출 가산, **회수 12개월 이내** |
-| **법규 준수** | 의료법·감염병예방법·산업안전보건법 등 **9개 법령 매핑** + 증빙 자동화 |
+| **시장 조사** | 네이버 글 78,087건 중 75,633건을 LDA로 분석했습니다. 감염·안전 주제의 일치율은 팀 분석 기준 84%입니다. |
+| **문헌 검토** | 핵심 주장 14개를 논문과 대조해 9개를 확인하고 5개를 정정했습니다. |
+| **사업성 추정** | 2024년 개정 감염예방관리료 등급제와 200병상을 가정한 팀의 시나리오에서 연간 가산액은 5~8억 원, 투자비 회수 기간은 12개월 이내로 추정했습니다. 실제 매출은 측정하지 않았습니다. |
+| **법령 검토** | 의료법·감염병예방법·산업안전보건법 등 법령 9개와 증빙 항목을 연결했습니다. 법규 준수 여부에 대한 별도 인증은 제시하지 않습니다. |
 | **부하 검증** | 캐시 스탬피드 수정으로 p95 9757ms → 1113ms 개선 (상세: [DX 문서](docs/portfolio/03_DX_기술과배포.md)) |
 
-> 정직성 원칙: "환경 개입은 **기전(mechanism) 수준**에서 피어리뷰 근거가 있으나 요양병원 **결과 RCT는 부재**" — 감염률 X% 감소 같은 과대주장을 배제하고 *근거 기반 환경 + 증빙 생성*으로 포지셔닝.
+> 문헌 검토는 환경을 조절하는 원리를 살펴본 것입니다. 요양병원에서 환자의 감염률이 바뀌었는지 확인하는 무작위 대조시험은 진행하지 않았습니다.
 
 ---
 
 ## 빠른 시작
 
-전제: Docker Desktop · Node 20 · Python 3.12
+Docker Desktop, Node 20, Python 3.12를 준비합니다. 먼저 API 상태를 확인한 뒤 아래 예제로 시뮬레이션을 실행할 수 있습니다.
 
 ```bash
 # 1. 클론
@@ -255,7 +255,7 @@ python -m pytest tests/ -v        # 백엔드 단위/통합 테스트 — 74 pas
 
 - **CI** (`.github/workflows/ci.yml`): Ruff 린트 + pytest + 5종 시나리오 스모크 + `.env` 커밋 차단(secret-scan)
 - 백엔드 핵심 로직(PoI·tier·quanta·auth·control·external boost) 단위 테스트 + 보안 fail-closed 테스트 포함.
-- 정직 고지: 프론트엔드 자동 테스트는 아직 미비(로드맵에 명시).
+- 프론트엔드 테스트 15개를 CI에 추가했습니다. 전체 사용자 흐름을 점검하는 테스트와 범위 확대는 남은 과제입니다.
 
 ---
 
@@ -293,7 +293,7 @@ Sentinel은 별도 프로젝트 **urban-immune-system(UIS)** 의 데이터베이
 - [x] **테스트 확충** — 프론트 Jest/RTL 15개 추가(CI 반영) · 백엔드 74개 (e2e·커버리지 확대는 후속)
 - [x] **배포 자동화** — `deploy.yml` AWS EC2 SSH 배포 워크플로(workflow_dispatch) 구현
 - [ ] **지역 경보 예측 모델 연동 검토** — 향후 모델을 연결할 경우 실제 관측 자료를 기준으로 예측 성능을 별도 평가
-- [ ] **파일럿 MOU** — 요양병원 1곳 무상 파일럿으로 실데이터·ICN 검증 확보
+- [ ] **병원 현장 검증** — 요양병원 한 곳과 무상 시범 운영을 협의해 실제 데이터와 감염관리간호사 의견을 확인하는 것이 목표입니다.
 
 ---
 
@@ -312,7 +312,7 @@ Sentinel은 별도 프로젝트 **urban-immune-system(UIS)** 의 데이터베이
 **포트폴리오 문서**: [팀원 가이드](docs/portfolio/00_팀원_포트폴리오_가이드.md) · [BX 브랜드경험](docs/portfolio/01_BX_브랜드경험.md) · [CX 고객경험](docs/portfolio/02_CX_고객경험.md) · [DX 기술과배포](docs/portfolio/03_DX_기술과배포.md)
 **기타 문서**: 설계서·ERD([`docs/설계서/`](docs/설계서/)) · 법규 매트릭스([`docs/legal/`](docs/legal/)) · 비즈니스 모델([`docs/business/`](docs/business/)) · 검증 리포트([`docs/test/`](docs/test/)) · 발표/시연([`docs/발표/`](docs/발표/)) · 팀 온보딩([`docs/dev/팀_온보딩_README.md`](docs/dev/팀_온보딩_README.md))
 
----
+**In English** · This five-person prototype combines regional signals with room sensors. We demonstrated activation and recovery on one Coway air purifier. LG ThinQ and SmartThings integration stopped at the API layer. The simulation results do not establish an effect on infection rates.
 
 ## 학술 · 법적 근거
 
