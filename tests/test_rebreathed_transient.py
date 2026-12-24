@@ -7,10 +7,10 @@
 import pytest
 
 from pipeline.simulator.rebreathed import (
+    QUANTA_SCENARIOS,
     infection_probability,
     infection_probability_transient,
     sensitivity_analysis,
-    QUANTA_SCENARIOS,
 )
 
 

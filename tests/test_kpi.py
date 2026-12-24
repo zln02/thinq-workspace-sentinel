@@ -13,8 +13,8 @@ for _m in ("redis", "redis.asyncio", "asyncpg"):
 if not hasattr(sys.modules["redis"], "asyncio"):
     sys.modules["redis"].asyncio = sys.modules["redis.asyncio"]
 
-import backend.api.main as main
-import backend.api.sensor as sensor
+import backend.api.main as main  # noqa: E402
+import backend.api.sensor as sensor  # noqa: E402
 
 
 def _run(coro):

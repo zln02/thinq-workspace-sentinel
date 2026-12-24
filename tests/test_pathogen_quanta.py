@@ -6,10 +6,13 @@
   2) 병원체별 q 차등 — 노로(q=1)는 같은 CO2 에서 인플루엔자보다 PoI 낮음.
   3) quanta_for 단일 소스 — 별칭/미지 폴백/레벨 처리.
 """
+from backend.api.sensor import DEMO_QUANTA, compute_tier
 from pipeline.simulator.rebreathed import (
-    PATHOGEN_QUANTA, QUANTA_SCENARIOS, quanta_for, infection_probability,
+    PATHOGEN_QUANTA,
+    QUANTA_SCENARIOS,
+    infection_probability,
+    quanta_for,
 )
-from backend.api.sensor import compute_tier, DEMO_QUANTA
 
 
 def test_quanta_table_has_five_pathogens():
