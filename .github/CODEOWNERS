@@ -5,17 +5,17 @@
 # 전체 기본 — PM
 *                @zln02
 
-# Backend — 박진
+# Backend — 팀원 A
 /backend/        @Parkjin0821 @zln02
 
-# Frontend — 윤재영
+# Frontend — 팀원 B
 /frontend/       @dsadsa2311245 @zln02
 
 # Data Pipeline + ML — 박진영 (PM 겸직)
 /pipeline/       @zln02
 /ml/             @zln02
 
-# DevOps · QA · CI — 정욱현
+# DevOps · QA · CI — 팀원 C
 /infra/          @ughyeon123-source @zln02
 /.github/        @ughyeon123-source @zln02
 /tests/          @ughyeon123-source @zln02

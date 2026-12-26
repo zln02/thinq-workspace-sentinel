@@ -5,6 +5,7 @@ space.py:tier() 는 2축 (PoI × R_event) 중 더 엄격한 쪽으로 결정.
 PoI 임계값 단독으로 분류되는지 검증.
 """
 import pytest
+
 from pipeline.simulator.space import SpaceEnv
 
 

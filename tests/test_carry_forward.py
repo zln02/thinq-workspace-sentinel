@@ -1,6 +1,6 @@
 """carry-forward 캐시 검증 — 카메라(occupancy)와 CO2 센서가 별도 reading으로 들어와도
 직전 신선값으로 보충돼 두 피드가 합쳐지는지, 빈 병실/stale 처리가 맞는지 확인."""
-from backend.api.sensor import _carry_forward, _last_env, _ENV_CARRY_TTL
+from backend.api.sensor import _ENV_CARRY_TTL, _carry_forward, _last_env
 
 
 def setup_function():

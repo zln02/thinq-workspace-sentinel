@@ -1,5 +1,5 @@
 """explain_plan 검증 — 관리자 대시보드 흐름 viz(⑤ 가전 세팅)용 제어계획 설명."""
-from backend.services.smart_protocol import explain_plan, DEVICE_KR
+from backend.services.smart_protocol import DEVICE_KR, explain_plan
 
 
 def test_all_8_devices_accounted():

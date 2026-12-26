@@ -2,8 +2,7 @@
 
 코드 실재 시그니처 (pipeline/simulator/space.py) 기준.
 """
-import pytest
-from pipeline.simulator.space import SpaceEnv, PATHOGEN_QUANTA
+from pipeline.simulator.space import PATHOGEN_QUANTA, SpaceEnv
 
 
 def make_space(pathogen='COVID-19', occupancy=4, volume_m3=60, ach=2.0, infected=1):

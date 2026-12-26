@@ -12,13 +12,13 @@ LG DX School 5기 · 5분 대기조 · 2026.05.19 ~ 2026.06.25
 | 이름 | GitHub | 역할 | 담당 모듈 |
 |---|---|---|---|
 | 박진영 | [@zln02](https://github.com/zln02) | PM / Tech Lead | `pipeline/`, `ml/`, `docs/`, 전체 아키텍처 |
-| 박진 | [@Parkjin0821](https://github.com/Parkjin0821) | Backend | `backend/` (FastAPI + SSE + Smart Protocol) |
-| 윤재영 | [@dsadsa2311245](https://github.com/dsadsa2311245) | Frontend | `frontend/` (Next.js 14 + PWA + PT 대시보드) |
-| 정욱현 | [@ughyeon123-source](https://github.com/ughyeon123-source) | DevOps / QA | `infra/`, `.github/`, `tests/`, `migrations/` |
+| 팀원 A | — | Backend | `backend/` (FastAPI + SSE + Smart Protocol) |
+| 팀원 B | — | Frontend | `frontend/` (Next.js 14 + PWA + PT 대시보드) |
+| 팀원 C | — | DevOps / QA | `infra/`, `.github/`, `tests/`, `migrations/` |
 
 > 모듈별 책임은 [`docs/roles/Role_*.pptx`](../roles/) 7슬라이드 가이드 참고.
 > 통합 개발 가이드는 [`docs/dev/개발가이드_마스터.pdf`](개발가이드_마스터.pdf) 16페이지.
-> 역할별 플레이북 (W3~W6 로드맵 + 핫픽스 가이드): [`docs/dev/백엔드_플레이북.md`](백엔드_플레이북.md) — 박진
+> 역할별 플레이북 (W3~W6 로드맵 + 핫픽스 가이드): [`docs/dev/백엔드_플레이북.md`](백엔드_플레이북.md) — 팀원 A
 
 ---
 
@@ -55,9 +55,9 @@ cd frontend && npm install && npm run dev
 # → http://localhost:3000
 
 # 5. 본인 역할 PPT 7슬 읽기
-#    역할_백엔드.pptx   ← 박진
-#    역할_프론트엔드.pptx  ← 윤재영
-#    역할_데브옵스.pptx    ← 정욱현
+#    역할_백엔드.pptx   ← 팀원 A
+#    역할_프론트엔드.pptx  ← 팀원 B
+#    역할_데브옵스.pptx    ← 팀원 C
 #    Role_ML / Pipeline  ← 박진영(PM)
 ```
 
