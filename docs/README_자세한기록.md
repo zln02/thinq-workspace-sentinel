@@ -306,10 +306,10 @@ Sentinel은 별도 프로젝트 **urban-immune-system(UIS)** 의 데이터베이
 | 역할 | 담당 |
 |---|---|
 | 팀장 (문제 정의·기술 설계·발표) | 박진영 [@zln02](https://github.com/zln02) |
-| Backend (FastAPI·SSE·스마트 프로토콜·두 단계 가전 제어 구현) | 박진 [@Parkjin0821](https://github.com/Parkjin0821) |
-| Frontend (Next.js PWA·대시보드) | 윤재영 |
-| DevOps / QA (인프라·CI·마이그레이션) | 정욱현 |
-| Strategy / Design (CX·BX·발표) | 조근범 |
+| Backend (FastAPI·SSE·스마트 프로토콜·두 단계 가전 제어 구현) | 팀원 A |
+| Frontend (Next.js PWA·대시보드) | 팀원 B |
+| DevOps / QA (인프라·CI·마이그레이션) | 팀원 C |
+| Strategy / Design (CX·BX·발표) | 팀원 D |
 
 **포트폴리오 문서**: [팀원 가이드](portfolio/00_팀원_포트폴리오_가이드.md) · [BX 브랜드경험](portfolio/01_BX_브랜드경험.md) · [CX 고객경험](portfolio/02_CX_고객경험.md) · [DX 기술과배포](portfolio/03_DX_기술과배포.md)
 **기타 문서**: 설계서·ERD([`docs/설계서/`](설계서/)) · 법규 매트릭스([`docs/legal/`](legal/)) · 비즈니스 모델([`docs/business/`](business/)) · 검증 리포트([`docs/test/`](test/)) · 발표/시연([`docs/발표/`](발표/)) · 팀 온보딩([`docs/dev/팀_온보딩_README.md`](dev/팀_온보딩_README.md))

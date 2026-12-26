@@ -10,7 +10,7 @@ export type Account = { id: string; pw: string; role: Role; name: string };
 export const ACCOUNTS: Account[] = [
   { id: "admin",    pw: "admin", role: "SUPER",    name: "통합관리자" },
   { id: "nurse",    pw: "1234",  role: "NURSE",    name: "김민수 간호사" },
-  { id: "fm",       pw: "1234",  role: "FM",       name: "정욱현 시설관리자" },
+  { id: "fm",       pw: "1234",  role: "FM",       name: "시설관리자" },
   { id: "director", pw: "1234",  role: "DIRECTOR", name: "박원장 병원장" },
   { id: "guardian", pw: "1234",  role: "GUARDIAN", name: "이영희 보호자" },
 ];
